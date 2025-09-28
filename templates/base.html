@@ -1,0 +1,173 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}JobHub AI - Smart Job Search Platform{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-gray-800 to-gray-900 text-gray-100">
+    <!-- Navigation -->
+    <nav class="bg-gray-900/80 backdrop-blur-xl border-b border-white/10 fixed top-0 left-0 right-0 z-50">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="{% url 'core:home' %}" class="flex items-center space-x-3 group">
+                    <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-orange-500 rounded-xl flex items-center justify-center transform group-hover:scale-110 transition-all duration-300 animate-pulse-glow">
+                        <i class="fas fa-rocket text-white text-xl"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-2xl font-bold bg-gradient-to-r from-purple-400 to-orange-400 bg-clip-text text-transparent">JobHub AI</span>
+                        <span class="text-xs text-gray-400 -mt-1">Smart Career Platform</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center space-x-2">
+                    <a href="{% url 'core:home' %}" class="nav-link">
+                        <i class="fas fa-home mr-2"></i>Home
+                    </a>
+                    <a href="{% url 'core:jobs_list' %}" class="nav-link">
+                        <i class="fas fa-briefcase mr-2"></i>Jobs
+                    </a>
+                    <a href="{% url 'core:ai_assistant' %}" class="nav-link">
+                        <i class="fas fa-robot mr-2"></i>AI Assistant
+                    </a>
+                    <a href="{% url 'core:about' %}" class="nav-link">
+                        <i class="fas fa-info-circle mr-2"></i>About
+                    </a>
+                    <a href="{% url 'core:contact' %}" class="nav-link">
+                        <i class="fas fa-envelope mr-2"></i>Contact
+                    </a>
+                </div>
+
+                <!-- Auth Buttons -->
+                <div class="hidden lg:flex items-center space-x-4">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'core:dashboard' %}" class="btn-secondary">
+                            <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                        </a>
+                        <a href="{% url 'core:logout' %}" class="btn-primary">
+                            <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                        </a>
+                    {% else %}
+                        <a href="{% url 'core:login' %}" class="btn-secondary">
+                            <i class="fas fa-sign-in-alt mr-2"></i>Sign In
+                        </a>
+                        <a href="{% url 'core:register' %}" class="btn-primary">
+                            <i class="fas fa-user-plus mr-2"></i>Join Now
+                        </a>
+                    {% endif %}
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden p-3 rounded-xl hover:bg-white/10 transition-all duration-300">
+                    <i class="fas fa-bars text-2xl text-gray-300"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-gray-900/95 backdrop-blur-xl border-t border-white/10">
+            <div class="px-6 py-4 space-y-2">
+                <a href="{% url 'core:home' %}" class="mobile-nav-link">
+                    <i class="fas fa-home"></i>Home
+                </a>
+                <a href="{% url 'core:jobs_list' %}" class="mobile-nav-link">
+                    <i class="fas fa-briefcase"></i>Jobs
+                </a>
+                <a href="{% url 'core:ai_assistant' %}" class="mobile-nav-link">
+                    <i class="fas fa-robot"></i>AI Assistant
+                </a>
+                <a href="{% url 'core:about' %}" class="mobile-nav-link">
+                    <i class="fas fa-info-circle"></i>About
+                </a>
+                <a href="{% url 'core:contact' %}" class="mobile-nav-link">
+                    <i class="fas fa-envelope"></i>Contact
+                </a>
+                
+                <div class="pt-4 border-t border-white/10 space-y-2">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'core:dashboard' %}" class="mobile-nav-link">
+                            <i class="fas fa-tachometer-alt"></i>Dashboard
+                        </a>
+                        <a href="{% url 'core:logout' %}" class="mobile-nav-link">
+                            <i class="fas fa-sign-out-alt"></i>Logout
+                        </a>
+                    {% else %}
+                        <a href="{% url 'core:login' %}" class="mobile-nav-link">
+                            <i class="fas fa-sign-in-alt"></i>Sign In
+                        </a>
+                        <a href="{% url 'core:register' %}" class="mobile-nav-link">
+                            <i class="fas fa-user-plus"></i>Join Now
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Messages -->
+    {% if messages %}
+        <div class="fixed top-24 right-6 z-50 space-y-3 max-w-sm">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} animate-slide-in">
+                    <div class="flex items-center justify-between">
+                        <span>{{ message }}</span>
+                        <button onclick="this.parentElement.parentElement.remove()" class="ml-3 text-lg hover:scale-110 transition-transform">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Main Content -->
+    <main class="pt-20 min-h-screen">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Contact Widget -->
+    <div class="contact-widget">
+        <div id="contact-options" class="hidden absolute bottom-20 right-0 space-y-3">
+            <a href="mailto:support@jobhub-ai.com" class="contact-circle bg-blue group relative" title="Email Support">
+                <i class="fas fa-envelope"></i>
+                <div class="absolute right-16 top-1/2 transform -translate-y-1/2 bg-gray-900 text-white px-3 py-2 rounded-lg text-sm opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                    Email Support
+                    <div class="absolute top-1/2 -right-1 transform -translate-y-1/2 w-2 h-2 bg-gray-900 rotate-45"></div>
+                </div>
+            </a>
+            <a href="https://wa.me/1234567890" target="_blank" class="contact-circle bg-green group relative" title="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+                <div class="absolute right-16 top-1/2 transform -translate-y-1/2 bg-gray-900 text-white px-3 py-2 rounded-lg text-sm opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                    WhatsApp Chat
+                    <div class="absolute top-1/2 -right-1 transform -translate-y-1/2 w-2 h-2 bg-gray-900 rotate-45"></div>
+                </div>
+            </a>
+        </div>
+        <button id="contact-btn" class="contact-circle bg-primary group relative animate-bounce-gentle">
+            <i class="fas fa-comments"></i>
+            <div class="absolute right-16 top-1/2 transform -translate-y-1/2 bg-gray-900 text-white px-3 py-2 rounded-lg text-sm opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                Need Help?
+                <div class="absolute top-1/2 -right-1 transform -translate-y-1/2 w-2 h-2 bg-gray-900 rotate-45"></div>
+            </div>
+        </button>
+    </div>
+
+    <!-- Background Particles -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="absolute top-1/4 left-1/4 w-2 h-2 bg-purple-500 rounded-full animate-pulse opacity-30"></div>
+        <div class="absolute top-3/4 right-1/4 w-1 h-1 bg-orange-500 rounded-full animate-bounce opacity-40"></div>
+        <div class="absolute top-1/2 left-3/4 w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse opacity-25"></div>
+        <div class="absolute bottom-1/4 left-1/2 w-1 h-1 bg-blue-500 rounded-full animate-bounce opacity-35"></div>
+    </div>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

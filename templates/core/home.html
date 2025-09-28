@@ -1,0 +1,275 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load custom_filters %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-purple-900/50 to-orange-900/50"></div>
+    
+    <!-- Animated Background Elements -->
+    <div class="absolute inset-0 overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-purple-500/20 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-orange-500/20 rounded-full blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-green-500/10 rounded-full blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
+    </div>
+    
+    <div class="container mx-auto px-6 relative z-10">
+        <div class="text-center max-w-5xl mx-auto animate-fade-in">
+            <div class="mb-8">
+                <h1 class="text-6xl md:text-7xl lg:text-8xl font-black mb-6 leading-tight">
+                    <span class="block bg-gradient-to-r from-white via-purple-200 to-orange-200 bg-clip-text text-transparent">
+                        Find Your
+                    </span>
+                    <span class="block bg-gradient-to-r from-purple-400 via-orange-400 to-green-400 bg-clip-text text-transparent animate-bounce-gentle">
+                        Dream Career
+                    </span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+                    Discover thousands of opportunities with our AI-powered platform. 
+                    Get personalized job matches, career guidance, and land your perfect role.
+                </p>
+            </div>
+            
+            <!-- Enhanced Search Bar -->
+            <div class="bg-white/10 backdrop-blur-2xl rounded-3xl shadow-2xl p-8 max-w-5xl mx-auto border border-white/20">
+                <form method="GET" action="{% url 'core:jobs_list' %}" class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="relative group">
+                        <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-purple-400 text-lg group-hover:text-orange-400 transition-colors"></i>
+                        <input type="text" name="keywords" placeholder="Job title, skills, or company" 
+                               class="input-field pl-12 h-14 text-lg font-medium">
+                    </div>
+                    <div class="relative group">
+                        <i class="fas fa-map-marker-alt absolute left-4 top-1/2 transform -translate-y-1/2 text-purple-400 text-lg group-hover:text-orange-400 transition-colors"></i>
+                        <input type="text" name="location" placeholder="City, state, or remote" 
+                               class="input-field pl-12 h-14 text-lg font-medium">
+                    </div>
+                    <div class="relative group">
+                        <i class="fas fa-briefcase absolute left-4 top-1/2 transform -translate-y-1/2 text-purple-400 text-lg group-hover:text-orange-400 transition-colors"></i>
+                        <select name="type" class="input-field pl-12 h-14 text-lg font-medium appearance-none">
+                            <option value="">All Job Types</option>
+                            <option value="full-time">Full-time</option>
+                            <option value="part-time">Part-time</option>
+                            <option value="contract">Contract</option>
+                            <option value="remote">Remote</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary h-14 text-lg font-bold transform hover:scale-105 active:scale-95">
+                        <i class="fas fa-rocket mr-3"></i>
+                        Search Jobs
+                    </button>
+                </form>
+                
+                <!-- Popular Searches -->
+                <div class="mt-6 flex flex-wrap justify-center gap-3">
+                    <span class="text-sm text-gray-400 font-medium">Trending:</span>
+                    {% for search in "Remote Work,React Developer,Product Manager,Data Scientist,UX Designer"|split:"," %}
+                    <a href="{% url 'core:jobs_list' %}?keywords={{ search }}" 
+                       class="px-4 py-2 bg-white/10 hover:bg-purple-500/20 text-gray-300 hover:text-white rounded-full text-sm font-medium transition-all duration-300 border border-white/10 hover:border-purple-400/50">
+                        {{ search }}
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-24 relative">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-20">
+            <h2 class="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-orange-400 bg-clip-text text-transparent">
+                Why Choose JobHub AI?
+            </h2>
+            <p class="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
+                Our cutting-edge AI technology combined with comprehensive job data 
+                delivers the most personalized and effective job search experience.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 lg:gap-12">
+            <div class="feature-card group">
+                <div class="feature-icon mb-6">
+                    <i class="fas fa-brain text-5xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4 text-white group-hover:text-purple-400 transition-colors">Smart AI Matching</h3>
+                <p class="text-gray-400 text-lg leading-relaxed">
+                    Advanced machine learning algorithms analyze your profile, skills, and preferences 
+                    to find perfect job matches from verified sources worldwide.
+                </p>
+            </div>
+            
+            <div class="feature-card group">
+                <div class="feature-icon mb-6">
+                    <i class="fas fa-robot text-5xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4 text-white group-hover:text-orange-400 transition-colors">AI Career Coach</h3>
+                <p class="text-gray-400 text-lg leading-relaxed">
+                    Get personalized career guidance, resume optimization tips, interview preparation, 
+                    and skill development recommendations from our AI assistant.
+                </p>
+            </div>
+            
+            <div class="feature-card group">
+                <div class="feature-icon mb-6">
+                    <i class="fas fa-lightning-bolt text-5xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4 text-white group-hover:text-green-400 transition-colors">Real-time Updates</h3>
+                <p class="text-gray-400 text-lg leading-relaxed">
+                    Access the freshest job opportunities updated every 2-3 hours from LinkedIn, 
+                    Indeed, and other premium job platforms.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-24 relative">
+    <div class="absolute inset-0 bg-gradient-to-r from-purple-900/20 to-orange-900/20"></div>
+    <div class="container mx-auto px-6 relative">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6 text-white">Trusted by Professionals Worldwide</h2>
+            <p class="text-xl text-gray-400">Join our growing community of successful job seekers</p>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="stats-card group">
+                <div class="mb-4">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-400 to-purple-500 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-users text-white text-2xl"></i>
+                    </div>
+                    <div class="text-4xl font-black text-white mb-2">50,000+</div>
+                    <div class="text-gray-400 font-medium">Active Users</div>
+                </div>
+            </div>
+            
+            <div class="stats-card group">
+                <div class="mb-4">
+                    <div class="w-16 h-16 bg-gradient-to-r from-green-400 to-blue-500 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-briefcase text-white text-2xl"></i>
+                    </div>
+                    <div class="text-4xl font-black text-white mb-2">25,000+</div>
+                    <div class="text-gray-400 font-medium">Job Postings</div>
+                </div>
+            </div>
+            
+            <div class="stats-card group">
+                <div class="mb-4">
+                    <div class="w-16 h-16 bg-gradient-to-r from-purple-400 to-pink-500 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-building text-white text-2xl"></i>
+                    </div>
+                    <div class="text-4xl font-black text-white mb-2">5,000+</div>
+                    <div class="text-gray-400 font-medium">Partner Companies</div>
+                </div>
+            </div>
+            
+            <div class="stats-card group">
+                <div class="mb-4">
+                    <div class="w-16 h-16 bg-gradient-to-r from-orange-400 to-red-500 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-chart-line text-white text-2xl"></i>
+                    </div>
+                    <div class="text-4xl font-black text-white mb-2">95%</div>
+                    <div class="text-gray-400 font-medium">Success Rate</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Recent Jobs -->
+{% if recent_jobs %}
+<section class="py-24">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-orange-400 bg-clip-text text-transparent">
+                Latest Opportunities
+            </h2>
+            <p class="text-xl text-gray-400">Fresh job postings from top companies</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for job in recent_jobs %}
+            <div class="job-card group">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-purple-400 transition-colors">
+                            {{ job.title }}
+                        </h3>
+                        <p class="text-gray-400 font-semibold flex items-center">
+                            <i class="fas fa-building mr-2 text-orange-400"></i>
+                            {{ job.company }}
+                        </p>
+                    </div>
+                    <span class="job-type-badge job-type-{{ job.job_type }}">
+                        {{ job.get_job_type_display }}
+                    </span>
+                </div>
+                
+                <div class="flex items-center space-x-6 mb-4 text-sm text-gray-400">
+                    <span class="flex items-center">
+                        <i class="fas fa-map-marker-alt mr-2 text-purple-400"></i>
+                        {{ job.location }}
+                    </span>
+                    {% if job.salary_min %}
+                    <span class="flex items-center">
+                        <i class="fas fa-dollar-sign mr-2 text-green-400"></i>
+                        ${{ job.salary_min|floatformat:0 }}k+
+                    </span>
+                    {% endif %}
+                </div>
+                
+                <p class="text-gray-400 mb-6 leading-relaxed">
+                    {{ job.description|truncatewords:20 }}
+                </p>
+                
+                <div class="flex justify-between items-center">
+                    <a href="{% url 'core:job_detail' job.id %}" class="btn-primary text-sm">
+                        <i class="fas fa-eye mr-2"></i>View Details
+                    </a>
+                    <span class="text-xs text-gray-500 flex items-center">
+                        <i class="fas fa-clock mr-1"></i>
+                        {{ job.posted_date|timesince }} ago
+                    </span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-12">
+            <a href="{% url 'core:jobs_list' %}" class="btn-primary text-lg px-8 py-4">
+                <i class="fas fa-search mr-3"></i>
+                Explore All Jobs
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- CTA Section -->
+<section class="py-24 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-purple-600 via-orange-500 to-green-500"></div>
+    <div class="absolute inset-0 bg-black/40"></div>
+    
+    <div class="container mx-auto px-6 text-center relative z-10">
+        <h2 class="text-5xl md:text-6xl font-black mb-8 text-white">
+            Ready to Launch Your Career?
+        </h2>
+        <p class="text-2xl text-gray-200 mb-12 max-w-3xl mx-auto leading-relaxed">
+            Join thousands of professionals who transformed their careers with JobHub AI. 
+            Your dream job is waiting for you.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-6 justify-center">
+            <a href="{% url 'core:register' %}" class="btn-primary bg-white text-gray-900 hover:bg-gray-100 text-xl px-10 py-5 font-bold">
+                <i class="fas fa-rocket mr-3"></i>
+                Start Your Journey
+            </a>
+            <a href="{% url 'core:jobs_list' %}" class="btn-secondary border-white text-white hover:bg-white hover:text-gray-900 text-xl px-10 py-5 font-bold">
+                <i class="fas fa-search mr-3"></i>
+                Browse Jobs
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
