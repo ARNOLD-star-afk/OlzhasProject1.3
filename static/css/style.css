@@ -102,15 +102,35 @@ body {
     color: rgba(249, 250, 251, 0.5);
 }
 
+/* Select Dropdowns */
+select {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: var(--light) !important;
+    border: 2px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+select option {
+    background: var(--darker) !important;
+    color: var(--light) !important;
+    padding: 8px !important;
+}
+
+select:focus {
+    border-color: var(--primary) !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+}
+
 /* Navigation */
 .nav-link {
     color: rgba(249, 250, 251, 0.8);
     font-weight: 500;
-    padding: 8px 16px;
-    border-radius: 8px;
+    padding: 12px 20px;
+    border-radius: 12px;
     transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
+    display: flex;
+    align-items: center;
 }
 
 .nav-link:hover {

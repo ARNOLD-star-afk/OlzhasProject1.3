@@ -15,4 +15,7 @@ urlpatterns = [
     path('auth/register/', views.register_view, name='register'),
     path('auth/logout/', views.logout_view, name='logout'),
     path('profile/', views.profile, name='profile'),
+    path('applications/', views.applications, name='applications'),
+    path('saved-jobs/', views.saved_jobs, name='saved_jobs'),
+    path('settings/', views.settings, name='settings'),
 ]

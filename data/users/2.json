@@ -1,0 +1,37 @@
+{
+  "id": "2",
+  "group_id": "18e3c80c-7450-4e07-9c62-79c9dd1be58d",
+  "email": "admin@jobhub.com",
+  "first_name": "Admin",
+  "last_name": "User",
+  "phone": "+1234567890",
+  "skills": [
+    "Python",
+    " Django",
+    " React",
+    " JavaScript",
+    " TypeScript"
+  ],
+  "experience": "10+ years in software development and system administration",
+  "preferences": {
+    "jobTypes": [
+      "full-time",
+      "remote"
+    ],
+    "locations": [
+      "Remote",
+      "New York"
+    ],
+    "salaryRange": {
+      "min": 100000,
+      "max": 200000
+    },
+    "remoteWork": true,
+    "industries": [
+      "Technology",
+      "Software"
+    ]
+  },
+  "created_at": "2025-10-03T05:57:24.040833+00:00",
+  "updated_at": "2025-10-03T05:57:24.040868+00:00"
+}

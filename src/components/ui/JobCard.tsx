@@ -29,11 +29,11 @@ const JobCard = ({ job }: JobCardProps) => {
 
   const getJobTypeColor = (type: string) => {
     switch (type) {
-      case 'full-time': return 'bg-green-100 text-green-800'
-      case 'part-time': return 'bg-blue-100 text-blue-800'
-      case 'contract': return 'bg-orange-100 text-orange-800'
-      case 'remote': return 'bg-purple-100 text-purple-800'
-      default: return 'bg-gray-100 text-gray-800'
+      case 'full-time': return 'bg-green-600 text-white'
+      case 'part-time': return 'bg-blue-600 text-white'
+      case 'contract': return 'bg-orange-600 text-white'
+      case 'remote': return 'bg-purple-600 text-white'
+      default: return 'bg-gray-600 text-white'
     }
   }
 
@@ -47,36 +47,36 @@ const JobCard = ({ job }: JobCardProps) => {
           <div className="flex items-start justify-between mb-3">
             <div>
               <Link href={`/jobs/${job.id}`}>
-                <h3 className="text-xl font-semibold text-gray-800 group-hover:text-primary-600 transition-colors duration-200">
+                <h3 className="text-xl font-semibold text-gray-100 group-hover:text-purple-400 transition-colors duration-200">
                   {job.title}
                 </h3>
               </Link>
               <div className="flex items-center space-x-2 mt-1">
-                <Building className="w-4 h-4 text-gray-500" />
-                <span className="text-gray-600 font-medium">{job.company}</span>
+                <Building className="w-4 h-4 text-gray-400" />
+                <span className="text-gray-300 font-medium">{job.company}</span>
               </div>
             </div>
-            <button className="p-2 hover:bg-gray-100 rounded-lg transition-colors duration-200">
-              <Bookmark className="w-5 h-5 text-gray-400 hover:text-primary-600" />
+            <button className="p-2 hover:bg-gray-700 rounded-lg transition-colors duration-200">
+              <Bookmark className="w-5 h-5 text-gray-400 hover:text-purple-400" />
             </button>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 mb-4">
-            <div className="flex items-center space-x-1 text-gray-600">
-              <MapPin className="w-4 h-4" />
+            <div className="flex items-center space-x-1 text-gray-400">
+              <MapPin className="w-4 h-4 text-purple-400" />
               <span className="text-sm">{job.location}</span>
             </div>
-            <div className="flex items-center space-x-1 text-gray-600">
-              <Clock className="w-4 h-4" />
+            <div className="flex items-center space-x-1 text-gray-400">
+              <Clock className="w-4 h-4 text-orange-400" />
               <span className="text-sm">{formatDate(job.postedDate)}</span>
             </div>
-            <div className="flex items-center space-x-1 text-gray-600">
-              <DollarSign className="w-4 h-4" />
+            <div className="flex items-center space-x-1 text-gray-400">
+              <DollarSign className="w-4 h-4 text-green-400" />
               <span className="text-sm">{formatSalary(job.salary)}</span>
             </div>
           </div>
 
-          <p className="text-gray-600 text-sm mb-4 line-clamp-2">
+          <p className="text-gray-300 text-sm mb-4 line-clamp-2">
             {job.description}
           </p>
 
@@ -87,13 +87,13 @@ const JobCard = ({ job }: JobCardProps) => {
             {job.requirements.slice(0, 3).map((req, index) => (
               <span
                 key={index}
-                className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs"
+                className="px-3 py-1 bg-gray-700 text-gray-200 rounded-full text-xs border border-gray-600"
               >
                 {req}
               </span>
             ))}
             {job.requirements.length > 3 && (
-              <span className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+              <span className="px-3 py-1 bg-gray-700 text-gray-200 rounded-full text-xs border border-gray-600">
                 +{job.requirements.length - 3} more
               </span>
             )}
@@ -123,7 +123,7 @@ const JobCard = ({ job }: JobCardProps) => {
       </div>
 
       {/* Hover Effect */}
-      <div className="absolute inset-0 bg-gradient-to-r from-primary-50 to-purple-50 opacity-0 group-hover:opacity-100 transition-opacity duration-200 -z-10 rounded-xl"></div>
+      <div className="absolute inset-0 bg-gradient-to-r from-purple-900/20 to-orange-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-200 -z-10 rounded-xl"></div>
     </motion.div>
   )
 }

@@ -16,16 +16,16 @@
     
     <div class="container mx-auto px-6 relative z-10">
         <div class="text-center max-w-5xl mx-auto animate-fade-in">
-            <div class="mb-8">
-                <h1 class="text-6xl md:text-7xl lg:text-8xl font-black mb-6 leading-tight">
-                    <span class="block bg-gradient-to-r from-white via-purple-200 to-orange-200 bg-clip-text text-transparent">
+            <div class="mb-12">
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-black mb-8 leading-tight">
+                    <span class="block bg-gradient-to-r from-white via-purple-200 to-orange-200 bg-clip-text text-transparent mb-4">
                         Find Your
                     </span>
                     <span class="block bg-gradient-to-r from-purple-400 via-orange-400 to-green-400 bg-clip-text text-transparent animate-bounce-gentle">
                         Dream Career
                     </span>
                 </h1>
-                <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+                <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed mt-8">
                     Discover thousands of opportunities with our AI-powered platform. 
                     Get personalized job matches, career guidance, and land your perfect role.
                 </p>
@@ -33,36 +33,36 @@
             
             <!-- Enhanced Search Bar -->
             <div class="bg-white/10 backdrop-blur-2xl rounded-3xl shadow-2xl p-8 max-w-5xl mx-auto border border-white/20">
-                <form method="GET" action="{% url 'core:jobs_list' %}" class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <form method="GET" action="{% url 'core:jobs_list' %}" class="grid grid-cols-1 md:grid-cols-4 gap-8">
                     <div class="relative group">
                         <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-purple-400 text-lg group-hover:text-orange-400 transition-colors"></i>
                         <input type="text" name="keywords" placeholder="Job title, skills, or company" 
-                               class="input-field pl-12 h-14 text-lg font-medium">
+                               class="w-full pl-12 pr-4 py-4 border border-gray-600 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-200 bg-gray-700 text-gray-100 placeholder-gray-400 text-lg">
                     </div>
                     <div class="relative group">
                         <i class="fas fa-map-marker-alt absolute left-4 top-1/2 transform -translate-y-1/2 text-purple-400 text-lg group-hover:text-orange-400 transition-colors"></i>
                         <input type="text" name="location" placeholder="City, state, or remote" 
-                               class="input-field pl-12 h-14 text-lg font-medium">
+                               class="w-full pl-12 pr-4 py-4 border border-gray-600 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-200 bg-gray-700 text-gray-100 placeholder-gray-400 text-lg">
                     </div>
                     <div class="relative group">
-                        <i class="fas fa-briefcase absolute left-4 top-1/2 transform -translate-y-1/2 text-purple-400 text-lg group-hover:text-orange-400 transition-colors"></i>
-                        <select name="type" class="input-field pl-12 h-14 text-lg font-medium appearance-none">
-                            <option value="">All Job Types</option>
-                            <option value="full-time">Full-time</option>
-                            <option value="part-time">Part-time</option>
-                            <option value="contract">Contract</option>
-                            <option value="remote">Remote</option>
+                        <i class="fas fa-briefcase absolute left-4 top-1/2 transform -translate-y-1/2 text-purple-400 text-lg group-hover:text-orange-400 transition-colors z-10"></i>
+                        <select name="type" class="w-full pl-12 pr-4 py-4 border border-gray-600 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-200 appearance-none bg-gray-700 text-gray-100 text-lg cursor-pointer">
+                            <option value="" class="bg-gray-700 text-gray-100">All Job Types</option>
+                            <option value="full-time" class="bg-gray-700 text-gray-100">Full-time</option>
+                            <option value="part-time" class="bg-gray-700 text-gray-100">Part-time</option>
+                            <option value="contract" class="bg-gray-700 text-gray-100">Contract</option>
+                            <option value="remote" class="bg-gray-700 text-gray-100">Remote</option>
                         </select>
                     </div>
-                    <button type="submit" class="btn-primary h-14 text-lg font-bold transform hover:scale-105 active:scale-95">
-                        <i class="fas fa-rocket mr-3"></i>
-                        Search Jobs
+                    <button type="submit" class="px-6 py-4 bg-gradient-to-r from-purple-600 to-orange-600 hover:from-purple-700 hover:to-orange-700 text-white rounded-xl transition-all duration-200 font-medium shadow-lg flex items-center justify-center space-x-2 text-lg transform hover:scale-105 active:scale-95">
+                        <i class="fas fa-rocket"></i>
+                        <span>Search Jobs</span>
                     </button>
                 </form>
                 
                 <!-- Popular Searches -->
-                <div class="mt-6 flex flex-wrap justify-center gap-3">
-                    <span class="text-sm text-gray-400 font-medium">Trending:</span>
+                <div class="mt-8 flex flex-wrap justify-center gap-4">
+                    <span class="text-sm text-gray-400 font-medium mb-2">Trending:</span>
                     {% for search in "Remote Work,React Developer,Product Manager,Data Scientist,UX Designer"|split:"," %}
                     <a href="{% url 'core:jobs_list' %}?keywords={{ search }}" 
                        class="px-4 py-2 bg-white/10 hover:bg-purple-500/20 text-gray-300 hover:text-white rounded-full text-sm font-medium transition-all duration-300 border border-white/10 hover:border-purple-400/50">

@@ -157,3 +157,40 @@ def profile(request):
         return redirect('core:profile')
     
     return render(request, 'core/profile.html', {'profile': profile})
+
+@login_required
+def applications(request):
+    # Mock data for now - replace with actual application tracking
+    applications_data = [
+        {
+            'id': 1,
+            'job_title': 'Senior React Developer',
+            'company': 'TechCorp Solutions',
+            'applied_date': '2024-01-15',
+            'status': 'interview'
+        },
+        {
+            'id': 2,
+            'job_title': 'Product Manager',
+            'company': 'Innovation Labs',
+            'applied_date': '2024-01-14',
+            'status': 'reviewing'
+        }
+    ]
+    return render(request, 'core/applications.html', {'applications': applications_data})
+
+@login_required
+def saved_jobs(request):
+    saved_jobs = SavedJob.objects.filter(user=request.user)
+    return render(request, 'core/saved_jobs.html', {'saved_jobs': saved_jobs})
+
+@login_required
+def settings(request):
+    profile, created = UserProfile.objects.get_or_create(user=request.user)
+    
+    if request.method == 'POST':
+        # Handle settings updates here
+        messages.success(request, 'Settings updated successfully!')
+        return redirect('core:settings')
+    
+    return render(request, 'core/settings.html', {'profile': profile})

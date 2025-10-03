@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Saved Jobs - JobHub AI{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-900 py-12">
+    <div class="container mx-auto px-6">
+        <div class="max-w-6xl mx-auto">
+            <!-- Header -->
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-100 mb-2">Saved Jobs</h1>
+                    <p class="text-gray-400">{{ saved_jobs|length }} job{{ saved_jobs|length|pluralize }} saved</p>
+                </div>
+                <i class="fas fa-bookmark text-4xl text-purple-400"></i>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="card mb-8">
+                <div class="flex flex-col md:flex-row gap-4">
+                    <div class="flex-1 relative">
+                        <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" placeholder="Search saved jobs..." 
+                               class="w-full pl-10 pr-4 py-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-200 bg-gray-700 text-gray-100 placeholder-gray-400">
+                    </div>
+                    <div class="relative">
+                        <i class="fas fa-filter absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <select class="pl-10 pr-8 py-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-200 appearance-none bg-gray-700 text-gray-100">
+                            <option>All Types</option>
+                            <option>Full-time</option>
+                            <option>Part-time</option>
+                            <option>Contract</option>
+                            <option>Remote</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jobs List -->
+            {% if saved_jobs %}
+                <div class="space-y-6">
+                    {% for saved_job in saved_jobs %}
+                    <div class="card hover:border-purple-500/30 transition-colors">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-start justify-between mb-3">
+                                    <div>
+                                        <a href="{% url 'core:job_detail' saved_job.job.id %}">
+                                            <h3 class="text-lg font-semibold text-gray-100 hover:text-purple-400 transition-colors mb-1">
+                                                {{ saved_job.job.title }}
+                                            </h3>
+                                        </a>
+                                        <p class="text-gray-300 font-medium">{{ saved_job.job.company }}</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-purple-600 text-white rounded-full text-sm font-medium">
+                                        {{ saved_job.job.get_job_type_display }}
+                                    </span>
+                                </div>
+                                
+                                <div class="flex items-center space-x-4 text-sm text-gray-400 mb-3">
+                                    <span class="flex items-center">
+                                        <i class="fas fa-map-marker-alt mr-1 text-purple-400"></i>
+                                        {{ saved_job.job.location }}
+                                    </span>
+                                    {% if saved_job.job.salary_min %}
+                                    <span class="flex items-center">
+                                        <i class="fas fa-dollar-sign mr-1 text-green-400"></i>
+                                        ${{ saved_job.job.salary_min|floatformat:0 }}k+
+                                    </span>
+                                    {% endif %}
+                                    <span class="flex items-center">
+                                        <i class="fas fa-clock mr-1 text-orange-400"></i>
+                                        Saved {{ saved_job.saved_at|timesince }} ago
+                                    </span>
+                                </div>
+
+                                <p class="text-gray-300 text-sm mb-4">{{ saved_job.job.description|truncatewords:20 }}</p>
+                                
+                                <div class="flex items-center space-x-4">
+                                    <a href="{% url 'core:job_detail' saved_job.job.id %}" class="btn-primary text-sm">
+                                        View Details
+                                    </a>
+                                    <a href="{{ saved_job.job.url }}" target="_blank" class="btn-secondary text-sm flex items-center space-x-1">
+                                        <span>Apply Now</span>
+                                        <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                    <button class="text-red-400 hover:text-red-300 text-sm font-medium">
+                                        <i class="fas fa-trash mr-1"></i>Remove
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="mt-12 text-center">
+                    <div class="card inline-block">
+                        <h3 class="text-lg font-semibold text-gray-100 mb-4">Quick Actions</h3>
+                        <div class="flex space-x-4">
+                            <a href="{% url 'core:jobs_list' %}" class="btn-secondary">
+                                Find More Jobs
+                            </a>
+                            <button class="btn-primary">
+                                Apply to All
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="text-center py-12">
+                    <i class="fas fa-bookmark text-6xl text-gray-600 mb-4"></i>
+                    <h2 class="text-xl font-semibold text-gray-300 mb-2">No saved jobs yet</h2>
+                    <p class="text-gray-500 mb-6">Start saving jobs you're interested in to see them here</p>
+                    <a href="{% url 'core:jobs_list' %}" class="btn-primary">
+                        Browse Jobs
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
