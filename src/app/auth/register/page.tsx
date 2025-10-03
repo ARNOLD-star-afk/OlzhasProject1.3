@@ -1,13 +1,14 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { Eye, EyeOff, Mail, Lock, User, Phone, ArrowRight } from 'lucide-react'
+import { Eye, EyeOff, Mail, Lock, User, Phone, ArrowRight, Briefcase } from 'lucide-react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import toast from 'react-hot-toast'
 
 export default function RegisterPage() {
+  const searchParams = useSearchParams()
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -15,12 +16,23 @@ export default function RegisterPage() {
     phone: '',
     password: '',
     confirmPassword: '',
+    userType: 'job_seeker' as 'job_seeker' | 'employer',
     skills: '',
-    experience: ''
+    experience: '',
+    companyName: '',
+    companySize: '',
+    industry: ''
   })
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const router = useRouter()
+
+  useEffect(() => {
+    const type = searchParams.get('type')
+    if (type === 'job_seeker' || type === 'employer') {
+      setFormData(prev => ({ ...prev, userType: type }))
+    }
+  }, [searchParams])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -40,7 +52,7 @@ export default function RegisterPage() {
         },
         body: JSON.stringify({
           ...formData,
-          skills: formData.skills.split(',').map(s => s.trim()),
+          skills: formData.skills.split(',').map(s => s.trim()).filter(s => s),
           preferences: {
             jobTypes: [],
             locations: [],
@@ -168,6 +180,40 @@ export default function RegisterPage() {
             </div>
           </div>
 
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              I am a *
+            </label>
+            <div className="grid grid-cols-2 gap-4">
+              <button
+                type="button"
+                onClick={() => setFormData({ ...formData, userType: 'job_seeker' })}
+                className={`p-4 border-2 rounded-lg text-center transition-all ${
+                  formData.userType === 'job_seeker'
+                    ? 'border-blue-500 bg-blue-50 text-blue-700'
+                    : 'border-gray-300 hover:border-gray-400 text-gray-700'
+                }`}
+              >
+                <User className="w-6 h-6 mx-auto mb-2" />
+                <div className="font-medium">Job Seeker</div>
+                <div className="text-sm text-gray-500">Looking for work</div>
+              </button>
+              <button
+                type="button"
+                onClick={() => setFormData({ ...formData, userType: 'employer' })}
+                className={`p-4 border-2 rounded-lg text-center transition-all ${
+                  formData.userType === 'employer'
+                    ? 'border-blue-500 bg-blue-50 text-blue-700'
+                    : 'border-gray-300 hover:border-gray-400 text-gray-700'
+                }`}
+              >
+                <Briefcase className="w-6 h-6 mx-auto mb-2" />
+                <div className="font-medium">Employer</div>
+                <div className="text-sm text-gray-500">Hiring talent</div>
+              </button>
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -213,33 +259,88 @@ export default function RegisterPage() {
             </div>
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Skills (comma separated)
-            </label>
-            <input
-              type="text"
-              name="skills"
-              value={formData.skills}
-              onChange={handleChange}
-              className="input-field"
-              placeholder="e.g. React, Node.js, Python"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Experience Level
-            </label>
-            <textarea
-              name="experience"
-              value={formData.experience}
-              onChange={handleChange}
-              rows={3}
-              className="input-field resize-none"
-              placeholder="Brief description of your experience"
-            />
-          </div>
+          {formData.userType === 'job_seeker' ? (
+            <>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Skills
+                </label>
+                <input
+                  type="text"
+                  name="skills"
+                  value={formData.skills}
+                  onChange={handleChange}
+                  className="input-field"
+                  placeholder="React, Node.js, Python (comma separated)"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Experience
+                </label>
+                <textarea
+                  name="experience"
+                  value={formData.experience}
+                  onChange={handleChange}
+                  rows={3}
+                  className="input-field resize-none"
+                  placeholder="Brief description of your experience"
+                />
+              </div>
+            </>
+          ) : (
+            <>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Company Name *
+                </label>
+                <input
+                  type="text"
+                  name="companyName"
+                  value={formData.companyName}
+                  onChange={handleChange}
+                  required={formData.userType === 'employer'}
+                  className="input-field"
+                  placeholder="Your company name"
+                />
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Company Size *
+                  </label>
+                  <select
+                    name="companySize"
+                    value={formData.companySize}
+                    onChange={handleChange}
+                    required={formData.userType === 'employer'}
+                    className="input-field"
+                  >
+                    <option value="">Select size</option>
+                    <option value="1-10">1-10 employees</option>
+                    <option value="11-50">11-50 employees</option>
+                    <option value="51-200">51-200 employees</option>
+                    <option value="201-1000">201-1000 employees</option>
+                    <option value="1000+">1000+ employees</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Industry *
+                  </label>
+                  <input
+                    type="text"
+                    name="industry"
+                    value={formData.industry}
+                    onChange={handleChange}
+                    required={formData.userType === 'employer'}
+                    className="input-field"
+                    placeholder="Technology, Healthcare, etc."
+                  />
+                </div>
+              </div>
+            </>
+          )}
 
           <motion.button
             type="submit"
@@ -259,11 +360,17 @@ export default function RegisterPage() {
           </motion.button>
         </form>
 
-        <div className="mt-8 text-center">
+        <div className="mt-8 text-center space-y-4">
           <p className="text-gray-600">
             Already have an account?{' '}
             <Link href="/auth/login" className="text-primary-600 hover:text-primary-700 font-medium">
               Sign in here
+            </Link>
+          </p>
+          <p className="text-gray-600">
+            Want to change account type?{' '}
+            <Link href="/auth/choose-type" className="text-primary-600 hover:text-primary-700 font-medium">
+              Go back
             </Link>
           </p>
         </div>

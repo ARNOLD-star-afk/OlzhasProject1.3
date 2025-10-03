@@ -33,7 +33,6 @@ export default function LoginPage() {
 
       if (response.ok) {
         localStorage.setItem('token', data.token)
-        localStorage.setItem('user', JSON.stringify(data.user))
         toast.success('Login successful!')
         router.push('/dashboard')
       } else {
@@ -139,7 +138,7 @@ export default function LoginPage() {
         <div className="mt-8 text-center">
           <p className="text-gray-600">
             Don't have an account?{' '}
-            <Link href="/auth/register" className="text-primary-600 hover:text-primary-700 font-medium">
+            <Link href="/auth/choose-type" className="text-primary-600 hover:text-primary-700 font-medium">
               Sign up here
             </Link>
           </p>

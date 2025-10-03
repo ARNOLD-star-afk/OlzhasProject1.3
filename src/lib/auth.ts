@@ -3,9 +3,13 @@ import jwt from 'jsonwebtoken';
 import { v4 as uuidv4 } from 'uuid';
 import fs from 'fs';
 import path from 'path';
-import { User } from '@/types';
+import { User, UserWithPassword } from '@/types';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key';
+const JWT_SECRET = process.env.JWT_SECRET;
+
+if (!JWT_SECRET) {
+  throw new Error('JWT_SECRET environment variable is required');
+}
 const USERS_DIR = path.join(process.cwd(), 'data', 'users');
 
 // Ensure users directory exists
@@ -29,21 +33,24 @@ export class AuthService {
   static verifyToken(token: string): { userId: string } | null {
     try {
       return jwt.verify(token, JWT_SECRET) as { userId: string };
-    } catch {
+    } catch (error) {
+      console.error('JWT verification failed:', error);
       return null;
     }
   }
 
-  static async createUser(userData: Omit<User, 'id' | 'groupId' | 'createdAt' | 'updatedAt'>): Promise<User> {
+  static async createUser(userData: Omit<UserWithPassword, 'id' | 'groupId' | 'createdAt' | 'updatedAt'>): Promise<User> {
     const userId = uuidv4();
     const groupId = uuidv4();
     const hashedPassword = await this.hashPassword(userData.password);
     
-    const user: User = {
+    const user: UserWithPassword = {
       ...userData,
       id: userId,
       groupId,
       password: hashedPassword,
+      userType: userData.userType || 'job_seeker',
+      skills: userData.skills || [],
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
@@ -54,7 +61,7 @@ export class AuthService {
     return user;
   }
 
-  static async getUserById(userId: string): Promise<User | null> {
+  static async getUserById(userId: string): Promise<UserWithPassword | null> {
     try {
       const userFilePath = path.join(USERS_DIR, `${userId}.json`);
       if (!fs.existsSync(userFilePath)) {
@@ -62,12 +69,13 @@ export class AuthService {
       }
       const userData = fs.readFileSync(userFilePath, 'utf-8');
       return JSON.parse(userData);
-    } catch {
+    } catch (error) {
+      console.error('Error reading user file:', error);
       return null;
     }
   }
 
-  static async getUserByEmail(email: string): Promise<User | null> {
+  static async getUserByEmail(email: string): Promise<UserWithPassword | null> {
     try {
       const files = fs.readdirSync(USERS_DIR);
       for (const file of files) {
@@ -80,12 +88,13 @@ export class AuthService {
         }
       }
       return null;
-    } catch {
+    } catch (error) {
+      console.error('Error searching users:', error);
       return null;
     }
   }
 
-  static async updateUser(userId: string, updates: Partial<User>): Promise<User | null> {
+  static async updateUser(userId: string, updates: Partial<UserWithPassword>): Promise<UserWithPassword | null> {
     try {
       const user = await this.getUserById(userId);
       if (!user) return null;
@@ -100,7 +109,8 @@ export class AuthService {
       fs.writeFileSync(userFilePath, JSON.stringify(updatedUser, null, 2));
 
       return updatedUser;
-    } catch {
+    } catch (error) {
+      console.error('Error updating user:', error);
       return null;
     }
   }

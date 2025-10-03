@@ -118,27 +118,100 @@
 
             <div>
                 <label class="block text-sm font-medium text-gray-200 mb-2">
-                    Skills (comma separated)
+                    I am a *
                 </label>
-                <input
-                    type="text"
-                    name="skills"
-                    class="w-full px-4 py-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-200 bg-gray-700 text-gray-100 placeholder-gray-400"
-                    placeholder="e.g. React, Node.js, Python, Project Management"
-                />
+                <div class="grid grid-cols-2 gap-4">
+                    <div
+                        onclick="selectUserType('job_seeker')"
+                        id="job_seeker_btn"
+                        class="p-4 border-2 border-blue-500 bg-blue-900/50 rounded-lg text-center transition-all cursor-pointer"
+                    >
+                        <i class="fas fa-user text-2xl mb-2 text-blue-400"></i>
+                        <div class="font-medium text-gray-200">Job Seeker</div>
+                        <div class="text-sm text-gray-400">Looking for work</div>
+                    </div>
+                    <div
+                        onclick="selectUserType('employer')"
+                        id="employer_btn"
+                        class="p-4 border-2 border-gray-600 hover:border-purple-500 rounded-lg text-center transition-all bg-gray-700 hover:bg-purple-900/30 cursor-pointer"
+                    >
+                        <i class="fas fa-briefcase text-2xl mb-2 text-purple-400"></i>
+                        <div class="font-medium text-gray-200">Employer</div>
+                        <div class="text-sm text-gray-400">Hiring talent</div>
+                    </div>
+                </div>
+                <input type="hidden" name="user_type" id="user_type" value="job_seeker" required>
             </div>
 
-            <div>
-                <label class="block text-sm font-medium text-gray-200 mb-2">
-                    Experience Level
-                </label>
-                <textarea
-                    name="experience"
-                    rows="3"
-                    class="w-full px-4 py-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-200 bg-gray-700 text-gray-100 placeholder-gray-400 resize-none"
-                    placeholder="Brief description of your experience and background"
-                ></textarea>
+            <div id="job_seeker_fields">
+                <div>
+                    <label class="block text-sm font-medium text-gray-200 mb-2">
+                        Skills (comma separated)
+                    </label>
+                    <input
+                        type="text"
+                        name="skills"
+                        class="w-full px-4 py-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-200 bg-gray-700 text-gray-100 placeholder-gray-400"
+                        placeholder="e.g. React, Node.js, Python, Project Management"
+                    />
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-200 mb-2">
+                        Experience Level
+                    </label>
+                    <textarea
+                        name="experience"
+                        rows="3"
+                        class="w-full px-4 py-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-200 bg-gray-700 text-gray-100 placeholder-gray-400 resize-none"
+                        placeholder="Brief description of your experience and background"
+                    ></textarea>
+                </div>
             </div>
+
+            <div id="employer_fields" style="display: none;">
+                <div>
+                    <label class="block text-sm font-medium text-gray-200 mb-2">
+                        Company Name *
+                    </label>
+                    <input
+                        type="text"
+                        name="company_name"
+                        class="w-full px-4 py-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-200 bg-gray-700 text-gray-100 placeholder-gray-400"
+                        placeholder="Your company name"
+                    />
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-200 mb-2">
+                            Company Size *
+                        </label>
+                        <select
+                            name="company_size"
+                            class="w-full px-4 py-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-200 bg-gray-700 text-gray-100"
+                        >
+                            <option value="">Select size</option>
+                            <option value="1-10">1-10 employees</option>
+                            <option value="11-50">11-50 employees</option>
+                            <option value="51-200">51-200 employees</option>
+                            <option value="201-1000">201-1000 employees</option>
+                            <option value="1000+">1000+ employees</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-200 mb-2">
+                            Industry *
+                        </label>
+                        <input
+                            type="text"
+                            name="industry"
+                            class="w-full px-4 py-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-200 bg-gray-700 text-gray-100 placeholder-gray-400"
+                            placeholder="Technology, Healthcare, etc."
+                        />
+                    </div>
+                </div>
+            </div>
+
+
 
             <div class="flex items-center">
                 <input type="checkbox" required class="rounded border-gray-500 text-purple-600 focus:ring-purple-500 bg-gray-700">
@@ -164,4 +237,29 @@
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function selectUserType(type) {
+    document.getElementById('user_type').value = type;
+    
+    document.getElementById('user_type').value = type;
+    
+    if (type === 'job_seeker') {
+        document.getElementById('job_seeker_btn').className = 'p-4 border-2 border-blue-500 bg-blue-900/50 rounded-lg text-center transition-all cursor-pointer';
+        document.getElementById('employer_btn').className = 'p-4 border-2 border-gray-600 hover:border-purple-500 rounded-lg text-center transition-all bg-gray-700 hover:bg-purple-900/30 cursor-pointer';
+        document.getElementById('job_seeker_fields').style.display = 'block';
+        document.getElementById('employer_fields').style.display = 'none';
+    } else {
+        document.getElementById('employer_btn').className = 'p-4 border-2 border-purple-500 bg-purple-900/50 rounded-lg text-center transition-all cursor-pointer';
+        document.getElementById('job_seeker_btn').className = 'p-4 border-2 border-gray-600 hover:border-blue-500 rounded-lg text-center transition-all bg-gray-700 hover:bg-blue-900/30 cursor-pointer';
+        document.getElementById('job_seeker_fields').style.display = 'none';
+        document.getElementById('employer_fields').style.display = 'block';
+    }
+}
+
+// Initialize with job_seeker selected
+selectUserType('job_seeker');
+</script>
 {% endblock %}

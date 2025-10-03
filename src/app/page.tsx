@@ -164,7 +164,7 @@ export default function HomePage() {
               Join thousands of job seekers who found their dream jobs through our platform
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/auth/register" className="px-6 py-3 bg-white text-purple-600 hover:bg-gray-100 rounded-lg font-medium shadow-lg transition-all duration-200 inline-flex items-center">
+              <Link href="/auth/choose-type" className="px-6 py-3 bg-white text-purple-600 hover:bg-gray-100 rounded-lg font-medium shadow-lg transition-all duration-200 inline-flex items-center">
                 Get Started Free
                 <ArrowRight className="ml-2 w-4 h-4" />
               </Link>

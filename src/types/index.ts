@@ -2,17 +2,51 @@ export interface User {
   id: string;
   groupId: string;
   email: string;
-  password: string;
   firstName: string;
   lastName: string;
   phone?: string;
   avatar?: string;
+  userType: 'job_seeker' | 'employer';
   skills: string[];
   experience: string;
   preferences: UserPreferences;
   resume?: string;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface UserWithPassword extends User {
+  password: string;
+}
+
+export interface JobSeeker extends User {
+  userType: 'job_seeker';
+  portfolio?: string;
+  education: Education[];
+  workHistory: WorkExperience[];
+}
+
+export interface Employer extends User {
+  userType: 'employer';
+  companyName: string;
+  companySize: string;
+  industry: string;
+  website?: string;
+  description: string;
+  jobsPosted: string[];
+}
+
+export interface Education {
+  degree: string;
+  institution: string;
+  year: string;
+}
+
+export interface WorkExperience {
+  title: string;
+  company: string;
+  duration: string;
+  description: string;
 }
 
 export interface UserPreferences {

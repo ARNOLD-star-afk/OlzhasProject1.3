@@ -19,7 +19,8 @@ export class JobService {
       }
       const jobsData = fs.readFileSync(JOBS_FILE, 'utf-8');
       return JSON.parse(jobsData);
-    } catch {
+    } catch (error) {
+      console.error('Error reading jobs file:', error);
       return [];
     }
   }
@@ -28,7 +29,8 @@ export class JobService {
     try {
       const jobs = await this.getAllJobs();
       return jobs.find(job => job.id === jobId) || null;
-    } catch {
+    } catch (error) {
+      console.error('Error getting job by ID:', error);
       return null;
     }
   }
@@ -65,7 +67,8 @@ export class JobService {
         
         return job.isActive;
       });
-    } catch {
+    } catch (error) {
+      console.error('Error searching jobs:', error);
       return [];
     }
   }

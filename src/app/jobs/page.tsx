@@ -13,62 +13,22 @@ export default function JobsPage() {
   const [filters, setFilters] = useState<JobFilter>({})
 
   useEffect(() => {
-    const mockJobs: Job[] = [
-      {
-        id: '1',
-        title: 'Senior React Developer',
-        company: 'TechCorp Solutions',
-        location: 'New York, NY',
-        type: 'full-time',
-        salary: { min: 90000, max: 130000, currency: 'USD' },
-        description: 'We are looking for an experienced React developer to join our dynamic team.',
-        requirements: ['5+ years React experience', 'TypeScript proficiency', 'Node.js knowledge'],
-        benefits: ['Health insurance', 'Remote work options', '401k matching'],
-        postedDate: '2024-01-15T10:00:00Z',
-        expiryDate: '2024-02-15T23:59:59Z',
-        source: 'linkedin',
-        url: 'https://example.com/apply',
-        isActive: true
-      },
-      {
-        id: '2',
-        title: 'Product Manager',
-        company: 'Innovation Labs',
-        location: 'San Francisco, CA',
-        type: 'full-time',
-        salary: { min: 110000, max: 150000, currency: 'USD' },
-        description: 'Lead product development and strategy for our cutting-edge applications.',
-        requirements: ['3+ years product management', 'Agile methodology', 'Data analysis skills'],
-        benefits: ['Equity options', 'Flexible hours', 'Learning budget'],
-        postedDate: '2024-01-14T10:00:00Z',
-        expiryDate: '2024-02-14T23:59:59Z',
-        source: 'indeed',
-        url: 'https://example.com/apply',
-        isActive: true
-      },
-      {
-        id: '3',
-        title: 'UX/UI Designer',
-        company: 'Creative Studio',
-        location: 'Remote',
-        type: 'remote',
-        salary: { min: 70000, max: 95000, currency: 'USD' },
-        description: 'Design beautiful and intuitive user experiences for web and mobile applications.',
-        requirements: ['Portfolio required', 'Figma proficiency', 'User research experience'],
-        benefits: ['Remote work', 'Design tools budget', 'Conference attendance'],
-        postedDate: '2024-01-13T10:00:00Z',
-        expiryDate: '2024-02-13T23:59:59Z',
-        source: 'company-website',
-        url: 'https://example.com/apply',
-        isActive: true
+    const fetchJobs = async () => {
+      try {
+        const response = await fetch('/api/jobs')
+        if (response.ok) {
+          const data = await response.json()
+          setJobs(data.jobs)
+          setFilteredJobs(data.jobs)
+        }
+      } catch (error) {
+        console.error('Error fetching jobs:', error)
+      } finally {
+        setLoading(false)
       }
-    ]
+    }
 
-    setTimeout(() => {
-      setJobs(mockJobs)
-      setFilteredJobs(mockJobs)
-      setLoading(false)
-    }, 500)
+    fetchJobs()
   }, [])
 
   useEffect(() => {

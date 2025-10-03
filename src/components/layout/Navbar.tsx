@@ -5,17 +5,13 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, Search, Bot, Briefcase, User, Home, LogIn, UserPlus, Settings, FileText, Bookmark, ChevronDown } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { useAuth } from '@/lib/useAuth'
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false)
-  const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [showProfileMenu, setShowProfileMenu] = useState(false)
   const router = useRouter()
-
-  useEffect(() => {
-    const token = localStorage.getItem('token')
-    setIsAuthenticated(!!token)
-  }, [])
+  const { user, isAuthenticated, logout } = useAuth()
 
   const navItems = [
     { href: '/', label: 'Home', icon: <Home className="w-4 h-4" /> },
@@ -25,18 +21,36 @@ const Navbar = () => {
     { href: '/contact', label: 'Contact', icon: <User className="w-4 h-4" /> },
   ]
 
-  const profileMenuItems = [
-    { href: '/dashboard', label: 'Dashboard', icon: <Home className="w-4 h-4" /> },
-    { href: '/profile', label: 'Profile', icon: <User className="w-4 h-4" /> },
-    { href: '/applications', label: 'Applications', icon: <FileText className="w-4 h-4" /> },
-    { href: '/saved-jobs', label: 'Saved Jobs', icon: <Bookmark className="w-4 h-4" /> },
-    { href: '/settings', label: 'Settings', icon: <Settings className="w-4 h-4" /> },
-  ]
+
+
+  const getProfileMenuItems = () => {
+    const baseItems = [
+      { href: '/dashboard', label: 'Dashboard', icon: <Home className="w-4 h-4" /> },
+      { href: '/profile', label: 'Profile', icon: <User className="w-4 h-4" /> },
+      { href: '/settings', label: 'Settings', icon: <Settings className="w-4 h-4" /> },
+    ]
+
+    if (user?.userType === 'job_seeker') {
+      return [
+        ...baseItems.slice(0, 2),
+        { href: '/applications', label: 'Applications', icon: <FileText className="w-4 h-4" /> },
+        { href: '/saved-jobs', label: 'Saved Jobs', icon: <Bookmark className="w-4 h-4" /> },
+        baseItems[2]
+      ]
+    } else if (user?.userType === 'employer') {
+      return [
+        ...baseItems.slice(0, 2),
+        { href: '/create-job', label: 'Post Job', icon: <Briefcase className="w-4 h-4" /> },
+        { href: '/my-jobs', label: 'My Jobs', icon: <FileText className="w-4 h-4" /> },
+        baseItems[2]
+      ]
+    }
+
+    return baseItems
+  }
 
   const handleLogout = () => {
-    localStorage.removeItem('token')
-    localStorage.removeItem('user')
-    setIsAuthenticated(false)
+    logout()
     setShowProfileMenu(false)
     router.push('/')
   }
@@ -90,8 +104,8 @@ const Navbar = () => {
                       <User className="w-5 h-5 text-white" />
                     </div>
                     <div className="flex flex-col items-start">
-                      <span className="text-gray-200 text-sm font-medium">John Doe</span>
-                      <span className="text-gray-400 text-xs">Premium User</span>
+                      <span className="text-gray-200 text-sm font-medium">{user?.firstName} {user?.lastName}</span>
+                      <span className="text-gray-400 text-xs">{user?.userType === 'employer' ? 'Employer' : 'Job Seeker'}</span>
                     </div>
                     <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${showProfileMenu ? 'rotate-180' : ''}`} />
                   </button>
@@ -106,10 +120,10 @@ const Navbar = () => {
                         className="absolute right-0 mt-2 w-64 bg-gray-800/95 backdrop-blur-xl border border-gray-700/50 rounded-xl shadow-2xl py-2"
                       >
                         <div className="px-4 py-3 border-b border-gray-700/50">
-                          <p className="text-gray-200 font-medium">John Doe</p>
-                          <p className="text-gray-400 text-sm">john.doe@example.com</p>
+                          <p className="text-gray-200 font-medium">{user?.firstName} {user?.lastName}</p>
+                          <p className="text-gray-400 text-sm">{user?.email}</p>
                         </div>
-                        {profileMenuItems.map((item) => (
+                        {getProfileMenuItems().map((item) => (
                           <Link
                             key={item.href}
                             href={item.href}
@@ -139,7 +153,7 @@ const Navbar = () => {
                     <LogIn className="w-4 h-4" />
                     <span>Sign In</span>
                   </Link>
-                  <Link href="/auth/register" className="px-5 py-2.5 bg-gradient-to-r from-purple-600 to-orange-600 hover:from-purple-700 hover:to-orange-700 text-white rounded-xl transition-all duration-200 font-medium shadow-lg flex items-center space-x-2">
+                  <Link href="/auth/choose-type" className="px-5 py-2.5 bg-gradient-to-r from-purple-600 to-orange-600 hover:from-purple-700 hover:to-orange-700 text-white rounded-xl transition-all duration-200 font-medium shadow-lg flex items-center space-x-2">
                     <UserPlus className="w-4 h-4" />
                     <span>Sign Up</span>
                   </Link>
@@ -223,7 +237,7 @@ const Navbar = () => {
                 >
                   {isAuthenticated ? (
                     <>
-                      {profileMenuItems.map((item) => (
+                      {getProfileMenuItems().map((item) => (
                         <Link
                           key={item.href}
                           href={item.href}
@@ -255,7 +269,7 @@ const Navbar = () => {
                         <span>Sign In</span>
                       </Link>
                       <Link
-                        href="/auth/register"
+                        href="/auth/choose-type"
                         onClick={() => setIsOpen(false)}
                         className="w-full flex items-center justify-center space-x-2 p-3 bg-gradient-to-r from-purple-600 to-orange-600 hover:from-purple-700 hover:to-orange-700 text-white rounded-xl transition-all duration-200 font-medium shadow-lg"
                       >

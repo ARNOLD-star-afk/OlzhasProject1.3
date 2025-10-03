@@ -4,59 +4,33 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { User, Briefcase, Heart, TrendingUp, Settings, Bell, Search, MapPin, FileText, Bookmark } from 'lucide-react'
 import Link from 'next/link'
-import { Job, User as UserType } from '@/types'
+import { Job } from '@/types'
+import { useAuth } from '@/lib/useAuth'
 
 export default function DashboardPage() {
-  const [user, setUser] = useState<UserType | null>(null)
+  const { user, loading: authLoading } = useAuth()
   const [recommendedJobs, setRecommendedJobs] = useState<Job[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    const mockUser: UserType = {
-      id: '1',
-      groupId: 'group-1',
-      email: 'john.doe@example.com',
-      password: '',
-      firstName: 'John',
-      lastName: 'Doe',
-      skills: ['React', 'TypeScript', 'Node.js'],
-      experience: '5+ years in full-stack development',
-      preferences: {
-        jobTypes: ['full-time', 'remote'],
-        locations: ['New York', 'Remote'],
-        salaryRange: { min: 80000, max: 120000 },
-        remoteWork: true,
-        industries: ['Technology']
-      },
-      createdAt: '2024-01-01T00:00:00Z',
-      updatedAt: '2024-01-15T00:00:00Z'
+    const fetchJobs = async () => {
+      try {
+        const response = await fetch('/api/jobs')
+        if (response.ok) {
+          const data = await response.json()
+          setRecommendedJobs(data.jobs.slice(0, 3))
+        }
+      } catch (error) {
+        console.error('Error fetching jobs:', error)
+      } finally {
+        setLoading(false)
+      }
     }
 
-    const mockJobs: Job[] = [
-      {
-        id: '1',
-        title: 'Senior React Developer',
-        company: 'TechCorp Solutions',
-        location: 'New York, NY',
-        type: 'full-time',
-        salary: { min: 90000, max: 130000, currency: 'USD' },
-        description: 'We are looking for an experienced React developer...',
-        requirements: ['5+ years React experience', 'TypeScript proficiency'],
-        benefits: ['Health insurance', 'Remote work options'],
-        postedDate: '2024-01-15T10:00:00Z',
-        expiryDate: '2024-02-15T23:59:59Z',
-        source: 'linkedin',
-        url: 'https://example.com/apply',
-        isActive: true
-      }
-    ]
-
-    setTimeout(() => {
-      setUser(mockUser)
-      setRecommendedJobs(mockJobs)
-      setLoading(false)
-    }, 500)
-  }, [])
+    if (!authLoading) {
+      fetchJobs()
+    }
+  }, [authLoading])
 
   const stats = [
     {
@@ -93,7 +67,7 @@ export default function DashboardPage() {
     }
   ]
 
-  if (loading) {
+  if (loading || authLoading) {
     return (
       <div className="min-h-screen bg-gray-900 flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-500"></div>
